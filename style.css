@@ -1672,3 +1672,33 @@ h6 {
         font-size: 0.95rem;
     }
 }
+.enrollment-price-notice {
+    margin: 16px 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--primary-color);
+}
+
+.btn-start-2027 {
+    display: block;
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 10px;
+    background-color: #e8f3e9;
+    color: #286b3b;
+    border-color: transparent;
+    text-align: center;
+    white-space: normal;
+}
+
+.btn-start-2027:hover {
+    background-color: #d7eadb;
+    color: #205830;
+    border-color: #a3c9ad;
+}
+
+.btn-start-2027 + .btn-more {
+    display: block;
+    width: 100%;
+    margin-top: 0;
+}

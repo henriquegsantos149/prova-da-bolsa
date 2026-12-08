@@ -8,6 +8,26 @@ if (window.location.hash) {
 window.scrollTo(0, 0);
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Encerrar a comunicação de início em 2027 à meia-noite de Brasília.
+    const start2027Deadline = Date.parse('2027-01-01T00:00:00-03:00');
+    let start2027Timer;
+    const updateStart2027Offer = () => {
+        clearTimeout(start2027Timer);
+        const remaining = start2027Deadline - Date.now();
+        if (remaining <= 0) {
+            document.querySelectorAll('.btn-start-2027, .enrollment-price-notice')
+                .forEach(element => element.remove());
+            return;
+        }
+        // Limitar o intervalo evita ultrapassar o limite de setTimeout.
+        start2027Timer = setTimeout(updateStart2027Offer, Math.min(remaining, 86400000));
+    };
+    updateStart2027Offer();
+    window.addEventListener('pageshow', updateStart2027Offer);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updateStart2027Offer();
+    });
+
     // 1. Recuperar dados do localStorage
     const nome = (localStorage.getItem('ambientalpro_lead_nome') || '').trim();
     const primeiroNome = nome ? nome.split(' ')[0] : '';
@@ -121,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="dynamic-price">Por: ${formatBRL(discounted)} <span style="font-size: 1rem; font-weight: normal; color: #a0aec0;">à vista</span></div>
             <div style="font-size: 0.9rem; color: var(--primary-color);">Parcele em até 12x no cartão</div>
         `;
-        const btn = priceGgsr.nextElementSibling;
+        const btn = priceGgsr.parentElement.querySelector('a.btn-primary');
         if (btn && btn.tagName === 'A') {
             if (descontoNum === 0) {
                 btn.href = 'https://api.whatsapp.com/send/?phone=5521982639824&text=Ol%C3%A1!%20Fiz%20a%20Prova%20da%20Bolsa%20e%20gostaria%20de%20falar%20com%20um%20consultor%20sobre%20a%20p%C3%B3s-gradua%C3%A7%C3%A3o%20GGSR.&type=phone_number&app_absent=0';
@@ -149,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="dynamic-price">Por: ${formatBRL(discounted)} <span style="font-size: 1rem; font-weight: normal; color: #a0aec0;">à vista</span></div>
             <div style="font-size: 0.9rem; color: var(--primary-color);">Parcele em até 12x no cartão</div>
         `;
-        const btn = priceEl.nextElementSibling;
+        const btn = priceEl.parentElement.querySelector('a.btn-primary');
         if (btn && btn.tagName === 'A') {
             const curso = priceEl.id.split('-')[1]; // ida, iama, alpa
             if (descontoNum === 0) {
@@ -172,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="dynamic-price">Por: ${formatBRL(discounted)} <span style="font-size: 1rem; font-weight: normal; color: #a0aec0;">à vista</span></div>
             <div style="font-size: 0.9rem; color: var(--primary-color);">Parcele em até 12x no cartão</div>
         `;
-        const btn = priceEl.nextElementSibling;
+        const btn = priceEl.parentElement.querySelector('a.btn-primary');
         if (btn && btn.tagName === 'A') {
             if (descontoNum === 0) {
                 btn.href = 'https://api.whatsapp.com/send/?phone=5521982639824&text=Ol%C3%A1!%20Fiz%20a%20Prova%20da%20Bolsa%20e%20gostaria%20de%20falar%20com%20um%20consultor%20sobre%20a%20p%C3%B3s-gradua%C3%A7%C3%A3o%20GRAC.&type=phone_number&app_absent=0';
@@ -191,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const moreButtons = document.querySelectorAll('.btn-more');
     moreButtons.forEach(btn => {
         btn.addEventListener('click', function () {
-            const details = this.nextElementSibling;
+            const details = this.parentElement.querySelector('.course-details');
             if (details && details.classList.contains('course-details')) {
                 details.classList.toggle('active');
                 if (details.classList.contains('active')) {
