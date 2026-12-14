@@ -377,6 +377,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }, remaining);
         };
 
+        fetch('/api/realizada', {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        }).then(response => {
+            if (!response.ok) console.error('Falha ao registrar resultado no Make');
+        }).catch(() => console.error('Erro de conexão ao registrar resultado'));
+
         // Webhook de prova realizada (sim)
         fetch('https://node2.rodrigogreco.com.br/webhook/prova/bolsa/sim', {
             method: 'POST',
